@@ -4,15 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kondapudi Santhosh Kumar · Hardware Design &amp; Embedded AI</title>
-  <meta name="description" content="Lead Engineer &amp; Hardware Design Engineer specializing in medical-device PCB sustenance, IVD/POC systems, computer vision, and data analytics. IEEE INCET 2023 co-author based in Bangalore, India.">
+  <meta name="description" content="Lead Engineer &amp; Hardware Design Engineer specializing in medical-device PCB sustenance, IVD/POC systems, BLE wearables (nRF52840 / Zephyr), computer vision, and data analytics. IEEE INCET 2023 co-author based in Bangalore, India.">
   <meta property="og:title" content="Kondapudi Santhosh Kumar · Hardware Design &amp; Embedded AI">
-  <meta property="og:description" content="Medical-device hardware sustenance, PCB validation &amp; debug, computer vision, and data analytics. B.Tech ECE (SRMIST, 9.09 CGPA) · Lead Engineer @ HCLTech.">
+  <meta property="og:description" content="Medical-device hardware sustenance, nRF52840 BLE wearables, haptic audio prototyping, and IEEE-published computer vision. B.Tech ECE (SRMIST, 9.09 CGPA) · Lead Engineer @ HCLTech.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0a0e13">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const t = localStorage.getItem("portfolio-theme");
+      if (t === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-focus="all">
@@ -35,12 +41,24 @@
         </nav>
 
         <div class="lens" role="group" aria-label="Choose a focus">
-          <button id="lens-all" type="button" data-lens="all" aria-pressed="true">All</button>
-          <button id="lens-hardware" type="button" data-lens="hardware" aria-pressed="false">Hardware</button>
-          <button id="lens-vision" type="button" data-lens="vision" aria-pressed="false">Vision &amp; Data</button>
+          <button id="lens-all" type="button" data-lens="all" aria-pressed="true">
+            All <span class="lens-count" id="count-all">12</span>
+          </button>
+          <button id="lens-hardware" type="button" data-lens="hardware" aria-pressed="false">
+            Hardware <span class="lens-count" id="count-hardware">9</span>
+          </button>
+          <button id="lens-vision" type="button" data-lens="vision" aria-pressed="false">
+            Vision &amp; Data <span class="lens-count" id="count-vision">3</span>
+          </button>
         </div>
+
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
       </div>
     </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -54,17 +72,20 @@
             </div>
 
             <p class="eyebrow"><span class="path">~/bangalore</span> $ whoami</p>
-            <h1>Kondapudi Santhosh Kumar</h1>
+            <h1>
+              <span>Kondapudi</span>
+              <span>Santhosh Kumar</span>
+            </h1>
 
             <p class="role" data-only="all">Lead Engineer · Hardware Design, Sustenance &amp; Embedded AI</p>
             <p class="role" data-only="hardware">Hardware Design &amp; Sustenance Engineer · Medical Devices</p>
             <p class="role" data-only="vision">Computer Vision, Image Processing &amp; Data Analytics</p>
 
             <p class="lede" data-only="all">
-              I engineer <strong>reliable medical-device hardware</strong> — from board-level PCB debugging and derating analysis to BOM sustenance and Medical QMS compliance. Beyond the lab bench, I build <strong>computer vision and data workflows</strong> grounded in ECE fundamentals and IEEE-published research.
+              I engineer <strong>reliable medical-device hardware</strong> — from board-level PCB debugging and derating analysis to BOM sustenance and Medical QMS compliance. Beyond the lab bench, I build <strong>BLE wearables, computer vision, and data workflows</strong> rooted in ECE fundamentals.
             </p>
             <p class="lede" data-only="hardware">
-              Lead Engineer specializing in <strong>sustenance engineering for IVD and Point-of-Care medical devices</strong>. I bridge hands-on PCB debugging, circuit simulation, and obsolescence management with strict <strong>Medical QMS and GDP</strong> verification protocols.
+              Lead Engineer specializing in <strong>sustenance engineering for IVD and Point-of-Care medical devices</strong>, paired with hands-on <strong>nRF52840 / nRF5340 wearable prototyping</strong> and strict Medical QMS &amp; GDP verification protocols.
             </p>
             <p class="lede" data-only="vision">
               ECE graduate applying <strong>deep learning computer vision</strong>, histogram image enhancement, and <strong>exploratory data analytics</strong> in Python, R, and MATLAB. Co-author of an IEEE INCET 2023 paper on YOLOv7 classroom monitoring.
@@ -102,10 +123,13 @@
 
           <aside class="term" aria-label="Current snapshot">
             <div class="term-bar">
-              <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="term-title">now.json</span>
+              <div class="term-bar-left">
+                <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="term-title">now.json</span>
+              </div>
+              <button id="copy-json" class="term-copy" type="button" aria-label="Copy now.json">Copy</button>
             </div>
-<pre><code><span class="tp">{</span>
+<pre id="now-json-code"><code><span class="tp">{</span>
   <span class="tk">"role"</span><span class="tp">:</span> <span class="ts">"Lead Engineer @ HCLTech"</span><span class="tp">,</span>
   <span class="tk">"domain"</span><span class="tp">:</span> <span class="ts">"IVD &amp; POC medical devices"</span><span class="tp">,</span>
   <span class="tk">"building"</span><span class="tp">:</span> <span class="ts">"BLE voice wearable (nRF52840)"</span><span class="tp">,</span>
@@ -180,7 +204,7 @@
         <p class="kicker">01 / work</p>
         <h2>Selected work</h2>
         <p class="section-sub" data-only="all">
-          Medical-device hardware sustenance programs at HCLTech, recent BLE wearable &amp; audio prototypes, and published computer vision and data analytics projects.
+          Medical-device hardware sustenance programs at HCLTech, recent BLE wearable &amp; audio prototypes, and published computer vision and data analytics projects. Select <strong>Inspect specs</strong> on flagship cards for signal flows and trade-offs.
         </p>
         <p class="section-sub" data-only="hardware">
           End-to-end PCB redesign, root-cause debug, obsolescence trade studies, BLE wearable firmware, and SOM evaluations across medical and consumer hardware.
@@ -211,6 +235,9 @@
                 <li>Diagnosed persistent Ethernet communication errors and resolved them by integrating a level shifter IC for reliable reset signaling.</li>
                 <li>Tested and delivered three consecutive board revisions on schedule with a zero-defect record.</li>
               </ul>
+              <div class="card-actions">
+                <button class="spec-btn" type="button" data-drawer="corindus">Inspect specs →</button>
+              </div>
               <div class="chips">
                 <span class="chip">Altium Designer</span>
                 <span class="chip">LTspice</span>
@@ -249,10 +276,12 @@
                 <li>Applied transfer learning to a YOLOv7 architecture, modifying layers and parameters to improve recognition performance on custom classroom data.</li>
                 <li>Ran systematic hyperparameter tuning experiments evaluating convergence behavior, accuracy trade-offs, and robustness.</li>
               </ul>
-              <a class="project-link" href="https://ieeexplore.ieee.org/document/10170486" target="_blank" rel="noopener noreferrer">
-                Read on IEEE Xplore
-                <span aria-hidden="true">↗</span>
-              </a>
+              <div class="card-actions">
+                <button class="spec-btn" type="button" data-drawer="yolov7">Inspect paper &amp; BibTeX →</button>
+                <a class="project-link" href="https://ieeexplore.ieee.org/document/10170486" target="_blank" rel="noopener noreferrer">
+                  IEEE Xplore <span aria-hidden="true">↗</span>
+                </a>
+              </div>
               <div class="chips">
                 <span class="chip">YOLOv7</span>
                 <span class="chip">Transfer Learning</span>
@@ -263,51 +292,60 @@
             </div>
           </article>
 
-          <!-- Card 1 (Personal Build): XiaoVoice BLE Wearable -->
-          <article class="project" data-track="hardware">
-            <div class="meta">
-              <span>Independent Build · Oct – Nov 2026</span>
-              <span class="tag tag-hw">Hardware</span>
-              <span class="tag tag-live">Prototype</span>
+          <!-- Card 1 (Visual Card): BLE Voice-Capture Wearable -->
+          <article class="project has-thumb" data-track="hardware">
+            <div class="project-thumb">
+              <img src="assets/img/ble-wearable.jpg" alt="Compact matte-black wireless wearable PCB next to a 3D-printed housing and silicone wrist strap on an ESD mat" loading="lazy">
+              <span class="media-caption">nRF52840 · dual-role enclosure &amp; strap</span>
             </div>
-            <h3>BLE Voice-Capture Wearable (nRF52840 / Zephyr)</h3>
-            <p>
-              Built a dual-role BLE voice-capture wearable and wristband controller on Seeed XIAO nRF52840 Sense Plus using a single Zephyr / nRF Connect SDK codebase toggled via Kconfig and devicetree overlays.
-            </p>
-            <ul class="points">
-              <li>Implemented a PDM → ADPCM → BLE notify audio pipeline, custom GATT command/status control service, and recording state machine paired with a mobile companion app for capture, sync, and playback.</li>
-              <li>Produced parametric enclosures and interactive 3D fit-test visualizers, including a 54×54×23 mm earbuds slot and 4-part cradle tolerance study.</li>
-            </ul>
-            <div class="chips">
-              <span class="chip">nRF52840</span>
-              <span class="chip">Zephyr RTOS</span>
-              <span class="chip">BLE GATT</span>
-              <span class="chip">PDM / ADPCM</span>
-              <span class="chip">Kconfig</span>
-              <span class="chip">3D CAD Fit-Test</span>
+            <div class="project-content">
+              <div class="meta">
+                <span>Independent Build · Oct – Nov 2026</span>
+                <span class="tag tag-hw">Hardware</span>
+                <span class="tag tag-live">Prototype</span>
+              </div>
+              <h3>BLE Voice-Capture Wearable (nRF52840 / Zephyr)</h3>
+              <p>
+                Dual-role BLE voice wearable and wristband controller built on Seeed XIAO nRF52840 Sense Plus in a single Zephyr / nRF Connect SDK codebase using Kconfig and devicetree overlays.
+              </p>
+              <div class="card-actions">
+                <button class="spec-btn" type="button" data-drawer="ble-wearable">Inspect architecture →</button>
+              </div>
+              <div class="chips">
+                <span class="chip">nRF52840</span>
+                <span class="chip">Zephyr RTOS</span>
+                <span class="chip">BLE GATT</span>
+                <span class="chip">PDM / ADPCM</span>
+                <span class="chip">3D CAD Fit-Test</span>
+              </div>
             </div>
           </article>
 
-          <!-- Card 2 (Personal Build): Haptic Bluetooth Audio Headphone Prototype -->
-          <article class="project" data-track="hardware">
-            <div class="meta">
-              <span>Independent Build · Aug 2026</span>
-              <span class="tag tag-hw">Hardware</span>
+          <!-- Card 2 (Visual Card): Haptic Bluetooth Audio Headphone Prototype -->
+          <article class="project has-thumb" data-track="hardware">
+            <div class="project-thumb">
+              <img src="assets/img/haptic-audio.jpg" alt="Matte-black audio driver PCB alongside an open 40mm headphone acoustic driver and cylindrical haptic motor on a dark mat" loading="lazy">
+              <span class="media-caption">Acoustic driver · haptic actuator · audio PCB</span>
             </div>
-            <h3>Haptic Bluetooth Audio Headphone Prototype (Rev A)</h3>
-            <p>
-              Engineered a 7-sheet procurement BOM, risk matrix, mic design, and validation kit comparing a rapid-build modular path against a custom integrated Nordic architecture for haptic wireless audio.
-            </p>
-            <ul class="points">
-              <li>Modular Rev A: Feasycom FSC-BT1026C (BT 5.1), XIAO SAMD21, TI DRV2605L I²C haptic driver with dual 10mm LRAs, and 800mAh Li-Po power budget.</li>
-              <li>Integrated path: Nordic nRF5340 dual-core BLE 5.3 SoC, Cirrus Logic CS47L15 ANC DSP codec, and TI BQ25619 1.5A I²C battery charger.</li>
-            </ul>
-            <div class="chips">
-              <span class="chip">nRF5340</span>
-              <span class="chip">CS47L15 DSP</span>
-              <span class="chip">DRV2605L</span>
-              <span class="chip">BQ25619</span>
-              <span class="chip">BOM &amp; Risk</span>
+            <div class="project-content">
+              <div class="meta">
+                <span>Independent Build · Aug 2026</span>
+                <span class="tag tag-hw">Hardware</span>
+              </div>
+              <h3>Haptic Bluetooth Audio Headphone Prototype (Rev A)</h3>
+              <p>
+                7-sheet procurement BOM, risk matrix, mic design, and validation kit comparing a rapid modular build against a custom integrated Nordic BLE 5.3 + ANC DSP architecture.
+              </p>
+              <div class="card-actions">
+                <button class="spec-btn" type="button" data-drawer="haptic-audio">Compare architectures →</button>
+              </div>
+              <div class="chips">
+                <span class="chip">nRF5340</span>
+                <span class="chip">CS47L15 DSP</span>
+                <span class="chip">DRV2605L</span>
+                <span class="chip">BQ25619</span>
+                <span class="chip">BOM &amp; Risk</span>
+              </div>
             </div>
           </article>
 
@@ -329,7 +367,7 @@
             </div>
           </article>
 
-          <!-- Card 2: Siemens Healthineers – Heater Board & Polychrometer -->
+          <!-- Card 4: Siemens Healthineers – Heater Board & Polychrometer -->
           <article class="project" data-track="hardware">
             <div class="meta">
               <span>Siemens Healthineers · POC CPS</span>
@@ -342,6 +380,9 @@
             <ul class="points">
               <li>Validated critical alternate parts across RFID tags, crystals, and stepper motors to mitigate EOL risks.</li>
             </ul>
+            <div class="card-actions">
+              <button class="spec-btn" type="button" data-drawer="siemens">Inspect workflow →</button>
+            </div>
             <div class="chips">
               <span class="chip">Device Bring-Up</span>
               <span class="chip">RCA</span>
@@ -350,7 +391,7 @@
             </div>
           </article>
 
-          <!-- Card 3: Riddle Engineering – Lumi-Q -->
+          <!-- Card 5: Riddle Engineering – Lumi-Q -->
           <article class="project" data-track="hardware">
             <div class="meta">
               <span>Riddle Engineering · COTS IDM</span>
@@ -368,7 +409,7 @@
             </div>
           </article>
 
-          <!-- Card 4: Student Monitoring (standard card in All mode; promoted in Vision mode) -->
+          <!-- Card 6: Student Monitoring (standard card in All mode; promoted in Vision mode) -->
           <article id="student-monitoring" class="project card-vision-std" data-track="vision">
             <div class="meta">
               <span>SRMIST · Dec 2022 – May 2023</span>
@@ -379,10 +420,12 @@
             <p>
               Team lead applying transfer learning to YOLOv7 with layer customization and hyperparameter tuning to automate classroom attendance and detect unusual activity. Published at IEEE INCET 2023.
             </p>
-            <a class="project-link" href="https://ieeexplore.ieee.org/document/10170486" target="_blank" rel="noopener noreferrer">
-              Read on IEEE Xplore
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="card-actions">
+              <button class="spec-btn" type="button" data-drawer="yolov7">Paper &amp; BibTeX →</button>
+              <a class="project-link" href="https://ieeexplore.ieee.org/document/10170486" target="_blank" rel="noopener noreferrer">
+                IEEE Xplore <span aria-hidden="true">↗</span>
+              </a>
+            </div>
             <div class="chips">
               <span class="chip">YOLOv7</span>
               <span class="chip">Transfer Learning</span>
@@ -391,7 +434,7 @@
             </div>
           </article>
 
-          <!-- Card 5: Histogram Image Enhancement -->
+          <!-- Card 7: Histogram Image Enhancement -->
           <article class="project" data-track="vision">
             <div class="meta">
               <span>SRMIST · Dec 2021 – Jan 2022</span>
@@ -402,8 +445,7 @@
               Led research on histogram-based enhancement, tuning color distribution with curve manipulation techniques to achieve measurable gains in image contrast and quality metrics.
             </p>
             <a class="project-link" href="https://github.com/Santhoshk190/Image-Histogram-Enhancement" target="_blank" rel="noopener noreferrer">
-              View the code
-              <span aria-hidden="true">↗</span>
+              View the code <span aria-hidden="true">↗</span>
             </a>
             <div class="chips">
               <span class="chip">Image Processing</span>
@@ -413,7 +455,7 @@
             </div>
           </article>
 
-          <!-- Extra Card 6: Cyclistic Data Analysis -->
+          <!-- Extra Card 8: Cyclistic Data Analysis -->
           <article class="project is-extra" data-track="vision">
             <div class="meta">
               <span>Coursera Capstone · 2022</span>
@@ -424,8 +466,7 @@
               Exploratory data analysis and trend reporting built in R as part of the Google Data Analytics Specialization, cleaning and comparing rider usage patterns across user segments.
             </p>
             <a class="project-link" href="https://github.com/Santhoshk190/Cyclistic_data_Analysis" target="_blank" rel="noopener noreferrer">
-              View the code
-              <span aria-hidden="true">↗</span>
+              View the code <span aria-hidden="true">↗</span>
             </a>
             <div class="chips">
               <span class="chip">R</span>
@@ -435,7 +476,7 @@
             </div>
           </article>
 
-          <!-- Extra Card 7: Word Hunt EMU8086 -->
+          <!-- Extra Card 9: Word Hunt EMU8086 -->
           <article class="project is-extra" data-track="hardware">
             <div class="meta">
               <span>SRMIST · Oct – Dec 2021</span>
@@ -453,7 +494,7 @@
             </div>
           </article>
 
-          <!-- Extra Card 8: Etros Solar & EV Racing -->
+          <!-- Extra Card 10: Etros Solar & EV Racing -->
           <article class="project is-extra" data-track="hardware">
             <div class="meta">
               <span>SRMIST · Dec 2020 – May 2022</span>
@@ -470,7 +511,8 @@
               <span class="chip">EV Systems</span>
             </div>
           </article>
-          <!-- Extra Card 9: Power-Supply & EOL Regulator Trade Studies -->
+
+          <!-- Extra Card 11: Power-Supply & EOL Regulator Trade Studies -->
           <article class="project is-extra" data-track="hardware">
             <div class="meta">
               <span>Component Engineering · Nov 2026</span>
@@ -499,8 +541,7 @@
         <div class="subhead">
           <h3>On GitHub</h3>
           <a class="inline-link" href="https://github.com/Santhoshk190?tab=repositories" target="_blank" rel="noopener noreferrer">
-            All repositories
-            <span aria-hidden="true">↗</span>
+            All repositories <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -629,7 +670,10 @@
             <p>
               Led transfer-learning customization and hyperparameter tuning on YOLOv7 for real-time student attendance and unusual-activity monitoring, balancing convergence speed and detection robustness.
             </p>
-            <a class="inline-link" href="#student-monitoring">See the project <span aria-hidden="true">→</span></a>
+            <div class="card-actions">
+              <button class="spec-btn" type="button" data-drawer="yolov7">BibTeX &amp; details →</button>
+              <a class="inline-link" href="#student-monitoring">See card ↓</a>
+            </div>
           </article>
         </div>
 
@@ -806,7 +850,7 @@
           <p class="kicker">06 / contact</p>
           <h2>Let's talk</h2>
           <p>
-            Happy to connect on medical-device hardware engineering, PCB sustenance and V&amp;V, embedded systems, or computer vision research collaborations.
+            Happy to connect on medical-device hardware engineering, PCB sustenance and V&amp;V, BLE wearable prototyping, or computer vision research collaborations.
           </p>
 
           <div class="email-row">
@@ -840,6 +884,19 @@
       </span>
     </div>
   </footer>
+
+  <!-- Slide-Over Engineering Spec Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="spec-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <div id="drawer-meta" class="meta" style="margin-bottom:8px;"></div>
+        <h3 id="drawer-title">Project Specification</h3>
+      </div>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close details">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
 
   <script src="assets/js/main.js"></script>
 </body>
